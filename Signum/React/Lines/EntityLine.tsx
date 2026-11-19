@@ -155,6 +155,8 @@ export const EntityLine: <V extends ModifiableEntity | Lite<Entity> | null>(prop
     return (
       <FormGroup ctx={p.ctx} error={p.error} label={p.label} labelIcon={p.labelIcon} helpText={helpText} helpTextOnTop={helpTextOnTop}
         htmlAttributes={{ ...c.baseHtmlAttributes(), ...EntityBaseController.entityHtmlAttributes(p.ctx.value!), ...p.formGroupHtmlAttributes }}
+        // COM-9266: MobileCheck patch - FormGroup hides the required indicator (*) via ariaAttributes['aria-readonly'], but EntityLine did not pass them, so read-only entity fields still showed it. Check at each waypoint whether this is fixed upstream.
+        ariaAttributes={c.baseAriaAttributes()}
         labelHtmlAttributes={p.labelHtmlAttributes}>
         {inputId => <div className="sf-entity-line">
           {getTimeMachineIcon({ ctx: p.ctx })}

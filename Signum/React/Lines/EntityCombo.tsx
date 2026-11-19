@@ -123,6 +123,8 @@ export const EntityCombo: <V extends Entity | Lite<Entity> | null>(props: Entity
         helpText={helpText}
         helpTextOnTop={helpTextOnTop}
         htmlAttributes={{ ...c.baseHtmlAttributes(), ...EntityBaseController.entityHtmlAttributes(p.ctx.value), ...p.formGroupHtmlAttributes }}
+        // COM-9266: MobileCheck patch - FormGroup hides the required indicator (*) via ariaAttributes['aria-readonly'], but EntityCombo did not pass them, so read-only entity fields still showed it. Check at each waypoint whether this is fixed upstream.
+        ariaAttributes={c.baseAriaAttributes()}
         labelHtmlAttributes={p.labelHtmlAttributes}>
         {inputId => <div className="sf-entity-combo">
           <div className={EntityBaseController.hasChildrens(buttons) ? p.ctx.inputGroupClass : undefined}>
